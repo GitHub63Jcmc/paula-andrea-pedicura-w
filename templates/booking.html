@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reserva tu cita online en Paula Andrea Nails & Spa">
+  <title>Reservar cita · Paula Andrea Nails &amp; Spa</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%233E322D'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23D6BC91' text-anchor='middle'%3EPA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="/static/css/booking.css">
+</head>
+<body class="booking-page">
+  <header class="booking-header">
+    <a class="brand booking-brand" href="/reservar" aria-label="Paula Andrea Nails & Spa">
+      <span class="brand-mark">PA</span>
+      <span class="brand-text">
+        <strong>Paula Andrea</strong>
+        <span>Nails &amp; Spa</span>
+      </span>
+    </a>
+    <nav class="booking-nav" aria-label="Navegación pública">
+      <a href="/reservar" class="active" aria-current="page">Reservar</a>
+      <a href="/ideas">Ver ideas</a>
+    </nav>
+  </header>
+
+  <main class="booking-main">
+    <section class="booking-hero" id="booking-hero">
+      <p class="eyebrow">Cita online</p>
+      <h1>Reserva tu momento</h1>
+      <p>Elige el servicio, el día y la hora que mejor te vengan. Te confirmaremos la cita lo antes posible.</p>
+      <p class="booking-idea-hint" id="booking-idea-hint" hidden></p>
+    </section>
+
+    <div class="booking-alert" id="booking-alert" role="alert" hidden></div>
+
+    <form id="booking-form" class="booking-form" aria-label="Formulario de reserva" data-service-id="{{ preselected_service_id or '' }}" data-idea-title="{{ idea_title }}">
+      <section class="card booking-step">
+        <header class="booking-step-head">
+          <span class="step-number">1</span>
+          <h2>Elige tu servicio</h2>
+        </header>
+        <div id="booking-services" class="booking-services" aria-live="polite">
+          <p class="booking-slots-empty">Cargando servicios…</p>
+        </div>
+      </section>
+
+      <section class="card booking-step">
+        <header class="booking-step-head">
+          <span class="step-number">2</span>
+          <h2>Fecha y hora</h2>
+        </header>
+        <div class="booking-date-row">
+          <label for="booking-date">Fecha
+            <input type="date" id="booking-date" name="date" disabled required>
+          </label>
+        </div>
+        <div id="booking-slots" class="booking-slots" aria-live="polite">
+          <p class="booking-slots-empty">Primero elige un servicio.</p>
+        </div>
+      </section>
+
+      <section class="card booking-step">
+        <header class="booking-step-head">
+          <span class="step-number">3</span>
+          <h2>Tus datos</h2>
+        </header>
+        <div class="booking-fields">
+          <label for="booking-name">Nombre y apellidos
+            <input type="text" id="booking-name" name="name" maxlength="120" autocomplete="name" required>
+          </label>
+          <label for="booking-phone">Teléfono
+            <input type="tel" id="booking-phone" name="phone" maxlength="30" autocomplete="tel" required>
+          </label>
+          <label for="booking-email" class="span-2">Email (opcional)
+            <input type="email" id="booking-email" name="email" maxlength="160" autocomplete="email">
+          </label>
+          <label for="booking-notes" class="span-2">Notas (opcional)
+            <textarea id="booking-notes" name="notes" rows="3" maxlength="800" placeholder="Preferencias, alergias, alguna indicación…"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="card booking-summary" id="booking-summary" hidden aria-live="polite"></section>
+
+      <button type="submit" class="btn btn-primary btn-lg btn-block" id="booking-submit" disabled>Confirmar reserva</button>
+      <p class="booking-legal">Al enviar la solicitud aceptas que te contactemos para confirmar la cita. El precio mostrado incluye IVA.</p>
+    </form>
+
+    <section id="booking-success" class="card booking-success" hidden aria-live="polite"></section>
+  </main>
+
+  <footer class="booking-footer">
+    <p id="booking-footer-name">Paula Andrea Nails &amp; Spa</p>
+    <p id="booking-footer-contact"></p>
+  </footer>
+
+  <noscript>
+    <p class="booking-noscript">Esta página necesita JavaScript para reservar tu cita.</p>
+  </noscript>
+
+  <script type="module" src="/static/js/booking.js"></script>
+</body>
+</html>

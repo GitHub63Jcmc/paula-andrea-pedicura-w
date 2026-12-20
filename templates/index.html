@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestión, agenda y TPV de Paula Andrea Nails & Spa">
+  <title>Paula Andrea Nails & Spa · Gestión</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%233E322D'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23D6BC91' text-anchor='middle'%3EPA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">PA</div>
+        <div class="brand-text">
+          <strong>Paula Andrea</strong>
+          <span>Nails &amp; Spa</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="agenda">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          <span>Agenda</span>
+        </button>
+        <button class="nav-item" data-view="tpv">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+          <span>TPV</span>
+        </button>
+        <button class="nav-item" data-view="clients">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.4 3.5-5.2 7-5.2s6.2 1.8 7 5.2"/></svg>
+          <span>Clientes</span>
+        </button>
+        <button class="nav-item" data-view="services">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Z"/><path d="M18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z"/></svg>
+          <span>Servicios</span>
+        </button>
+        <button class="nav-item" data-view="ideas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg>
+          <span>Ideas</span>
+        </button>
+        <button class="nav-item" data-view="inventory">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5-8 4.5-8-4.5Z"/><path d="M4 7.5V17l8 4 8-4V7.5"/><path d="M12 12v9"/></svg>
+          <span>Inventario</span>
+          <span class="nav-badge" id="inventory-alert-count" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="sales">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2.4-1.6L13.2 21 12 19.8 10.8 21l-2.4-1.6L6 21V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+          <span>Ventas</span>
+        </button>
+        <button class="nav-item" data-view="cash">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/><path d="M6 6V4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V6"/></svg>
+          <span>Caja</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="clock" id="clock" aria-live="polite">
+          <span class="clock-time">--:--</span>
+          <span class="clock-date">Cargando…</span>
+        </div>
+        <button class="nav-item nav-settings" data-view="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          <span>Ajustes</span>
+        </button>
+        <form method="post" action="/logout" class="sidebar-logout">
+          <button type="submit" class="nav-item nav-settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+            <span>Cerrar sesión</span>
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="boot-error" class="boot-error" hidden>
+        <div>
+          <strong>No se pudo conectar con el servidor.</strong>
+          <span id="boot-error-text">Comprueba que Flask y MySQL estén en marcha.</span>
+          <button class="btn btn-primary" onclick="location.reload()">Reintentar</button>
+        </div>
+      </div>
+
+      <!-- ===================== AGENDA ===================== -->
+      <section class="view active" id="view-agenda">
+        <div class="view-head">
+          <div>
+            <h1>Agenda</h1>
+            <p class="muted" id="agenda-range-label">—</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-primary" id="agenda-new">+ Nueva cita</button>
+          </div>
+        </div>
+
+        <div class="card agenda-toolbar">
+          <div class="seg" id="agenda-view-toggle" role="group" aria-label="Vista de agenda">
+            <button data-mode="day" class="active">Día</button>
+            <button data-mode="week">Semana</button>
+          </div>
+          <div class="date-nav">
+            <button class="icon-btn" id="agenda-prev" aria-label="Anterior">‹</button>
+            <button class="btn btn-ghost btn-sm" id="agenda-today">Hoy</button>
+            <button class="icon-btn" id="agenda-next" aria-label="Siguiente">›</button>
+          </div>
+          <div class="agenda-summary" id="agenda-summary"></div>
+        </div>
+
+        <div class="card agenda-card">
+          <div class="agenda-scroll">
+            <div id="agenda-grid" class="agenda-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TPV ===================== -->
+      <section class="view" id="view-tpv">
+        <div class="view-head">
+          <div>
+            <h1>TPV</h1>
+            <p class="muted">Caja rápida · precios con IVA incluido</p>
+          </div>
+          <div class="head-actions">
+            <span class="badge badge-gold" id="tpv-appointment-badge" hidden></span>
+            <button class="btn btn-ghost" id="tpv-clear">Vaciar ticket</button>
+          </div>
+        </div>
+
+        <div class="tpv-layout">
+          <div class="card tpv-catalog">
+            <div class="catalog-tools">
+              <input type="search" id="tpv-search" class="search" placeholder="Buscar servicio…" autocomplete="off">
+              <div class="chips" id="tpv-categories"></div>
+            </div>
+            <div class="product-grid" id="tpv-grid"></div>
+            <div class="empty" id="tpv-empty" hidden>No hay servicios activos en esta categoría.</div>
+          </div>
+
+          <aside class="card tpv-ticket">
+            <div class="ticket-head">
+              <h2>Ticket</h2>
+              <span class="muted small" id="tpv-ticket-meta"></span>
+            </div>
+            <div class="ticket-client">
+              <label class="label" for="tpv-client">Cliente</label>
+              <div class="input-row">
+                <select id="tpv-client"></select>
+                <button class="btn btn-ghost btn-sm" id="tpv-client-quick" title="Crear cliente">+</button>
+              </div>
+            </div>
+
+            <div class="ticket-lines" id="tpv-lines"></div>
+
+            <div class="ticket-tools">
+              <div class="discount-row">
+                <select id="tpv-discount-type" aria-label="Tipo de descuento">
+                  <option value="none">Sin descuento</option>
+                  <option value="percent">Descuento %</option>
+                  <option value="amount">Descuento €</option>
+                </select>
+                <input type="number" id="tpv-discount-value" min="0" step="0.01" value="0" disabled aria-label="Valor del descuento">
+              </div>
+              <button class="btn btn-ghost btn-sm btn-block" id="tpv-add-custom">+ Añadir concepto libre</button>
+            </div>
+
+            <div class="ticket-totals" id="tpv-totals"></div>
+
+            <button class="btn btn-primary btn-lg btn-block" id="tpv-charge">Cobrar</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===================== CLIENTES ===================== -->
+      <section class="view" id="view-clients">
+        <div class="view-head">
+          <div>
+            <h1>Clientes</h1>
+            <p class="muted">Fichas, alergias e historial de visitas</p>
+          </div>
+          <div class="head-actions">
+            <input type="search" id="client-search" class="search" placeholder="Buscar por nombre, teléfono o email…" autocomplete="off">
+            <button class="btn btn-primary" id="client-new">+ Nuevo cliente</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="table" id="clients-table">
+              <thead>
+                <tr>
+                  <th>Cliente</th><th>Teléfono</th><th>Observaciones</th>
+                  <th class="num">Visitas</th><th class="num">Gasto</th><th>Última visita</th><th class="actions">Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="empty" id="clients-empty" hidden>Todavía no hay clientes. Crea la primera ficha.</div>
+        </div>
+      </section>
+
+      <!-- ===================== SERVICIOS ===================== -->
+      <section class="view" id="view-services">
+        <div class="view-head">
+          <div>
+            <h1>Servicios</h1>
+            <p class="muted">Catálogo editable · PVP con IVA incluido</p>
+          </div>
+          <div class="head-actions">
+            <input type="search" id="service-search" class="search" placeholder="Buscar servicio…" autocomplete="off">
+            <select id="service-category-filter" class="select"></select>
+            <button class="btn btn-primary" id="service-new">+ Nuevo servicio</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="table" id="services-table">
+              <thead>
+                <tr>
+                  <th>Servicio</th><th>Categoría</th><th class="num">Duración</th>
+                  <th class="num">IVA</th><th class="num">PVP</th><th>Estado</th><th class="actions">Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="empty" id="services-empty" hidden>No hay servicios que coincidan con el filtro.</div>
+        </div>
+      </section>
+
+      <!-- ===================== IDEAS ===================== -->
+      <section class="view" id="view-ideas">
+        <div class="view-head">
+          <div>
+            <h1>Ideas</h1>
+            <p class="muted">Galería pública de trabajos realizados</p>
+          </div>
+          <div class="head-actions">
+            <input type="search" id="ideas-search" class="search" placeholder="Buscar idea…" autocomplete="off">
+            <select id="ideas-category-filter" class="select" aria-label="Categoría de ideas">
+              <option value="all">Todas las categorías</option>
+              <option value="manicura">Manicura</option>
+              <option value="pedicura">Pedicura</option>
+              <option value="semipermanente">Semipermanente</option>
+              <option value="esculpidas">Esculpidas</option>
+              <option value="packs">Packs</option>
+              <option value="otros">Otros</option>
+            </select>
+            <button class="btn btn-primary" id="ideas-new">+ Nueva idea</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="table" id="ideas-table">
+              <thead>
+                <tr>
+                  <th>Imagen</th><th>Idea</th><th>Servicio</th>
+                  <th class="num">Orden</th><th>Estado</th><th class="actions">Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="empty" id="ideas-empty" hidden>Todavía no hay ideas en la galería. Sube la primera.</div>
+        </div>
+      </section>
+
+      <!-- ===================== INVENTARIO ===================== -->
+      <section class="view" id="view-inventory">
+        <div class="view-head">
+          <div>
+            <h1>Inventario</h1>
+            <p class="muted">Stock de productos, consumos por servicio y reposición</p>
+          </div>
+          <div class="head-actions">
+            <input type="search" id="inventory-search" class="search" placeholder="Buscar producto, marca o referencia…" autocomplete="off">
+            <select id="inventory-category-filter" class="select"></select>
+            <select id="inventory-periodicity-filter" class="select" aria-label="Periodicidad de control">
+              <option value="all">Todo control</option>
+              <option value="diario">Control diario</option>
+              <option value="semanal">Control semanal</option>
+              <option value="mensual">Control mensual</option>
+            </select>
+            <select id="inventory-status-filter" class="select" aria-label="Estado del stock">
+              <option value="all">Todos los estados</option>
+              <option value="ok">OK</option>
+              <option value="bajo_minimo">Bajo mínimo</option>
+              <option value="sin_stock">Sin stock</option>
+            </select>
+            <button class="btn btn-ghost" id="inventory-history">Historial</button>
+            <button class="btn btn-primary" id="inventory-new">+ Nuevo producto</button>
+          </div>
+        </div>
+
+        <div class="alert-banner" id="inventory-alert-banner" hidden></div>
+
+        <div class="stat-grid" id="inventory-stats"></div>
+
+        <div class="inventory-summary-grid">
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <h2 class="card-title">Resumen de consumo</h2>
+                <p class="hint-inline" id="inventory-summary-period-label">—</p>
+              </div>
+              <div class="inventory-summary-controls">
+                <div class="seg" id="inventory-period-toggle" role="group" aria-label="Periodo del resumen">
+                  <button type="button" data-period="day" class="active">Día</button>
+                  <button type="button" data-period="week">Semana</button>
+                  <button type="button" data-period="month">Mes</button>
+                </div>
+                <input type="date" id="inventory-summary-date" class="select" aria-label="Fecha del resumen">
+              </div>
+            </div>
+            <div id="inventory-summary-body"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head-row">
+              <h2 class="card-title">Reposición sugerida</h2>
+              <span class="badge badge-amber" id="inventory-restock-badge" hidden>0</span>
+            </div>
+            <div id="inventory-restock"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="table" id="inventory-table">
+              <thead>
+                <tr>
+                  <th>Producto</th><th>Categoría</th><th class="num">Stock</th>
+                  <th class="num">Mínimo</th><th>Control</th><th>Estado</th><th class="actions">Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="empty" id="inventory-empty" hidden>No hay productos que coincidan con el filtro.</div>
+        </div>
+
+        <div class="card mt">
+          <div class="card-head-row">
+            <div>
+              <h2 class="card-title">Consumo estimado por servicio</h2>
+              <p class="hint-inline">Define qué insumos se descuentan automáticamente al cobrar cada servicio en el TPV.</p>
+            </div>
+          </div>
+          <div class="inventory-service-tools">
+            <select id="inventory-service-select" aria-label="Servicio a configurar"></select>
+            <button class="btn btn-ghost" id="inventory-configure-consumption">Configurar insumos</button>
+          </div>
+          <div id="inventory-consumption-preview" class="inventory-consumption-preview"></div>
+        </div>
+      </section>
+
+      <!-- ===================== VENTAS ===================== -->
+      <section class="view" id="view-sales">
+        <div class="view-head">
+          <div>
+            <h1>Ventas</h1>
+            <p class="muted">Tickets emitidos, reimpresión y anulación</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" id="sales-refresh">Actualizar</button>
+          </div>
+        </div>
+
+        <div class="card filter-card">
+          <div class="filters">
+            <label>Desde <input type="date" id="sales-from"></label>
+            <label>Hasta <input type="date" id="sales-to"></label>
+            <label>Pago
+              <select id="sales-payment">
+                <option value="">Todos</option>
+                <option value="efectivo">Efectivo</option>
+                <option value="tarjeta">Tarjeta</option>
+                <option value="bizum">Bizum</option>
+              </select>
+            </label>
+            <label>Estado
+              <select id="sales-status">
+                <option value="">Todos</option>
+                <option value="emitida">Emitidos</option>
+                <option value="anulada">Anulados</option>
+              </select>
+            </label>
+            <label>Buscar <input type="search" id="sales-search" placeholder="Ticket o cliente…"></label>
+            <button class="btn btn-primary btn-sm" id="sales-filter">Filtrar</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="sales-stats"></div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="table" id="sales-table">
+              <thead>
+                <tr>
+                  <th>Ticket</th><th>Fecha</th><th>Cliente</th><th>Pago</th>
+                  <th class="num">Base</th><th class="num">IVA</th><th class="num">Total</th>
+                  <th>Estado</th><th class="actions">Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="empty" id="sales-empty" hidden>No hay ventas para los filtros seleccionados.</div>
+        </div>
+      </section>
+
+      <!-- ===================== CAJA ===================== -->
+      <section class="view" id="view-cash">
+        <div class="view-head">
+          <div>
+            <h1>Cierre de caja</h1>
+            <p class="muted" id="cash-date-label">—</p>
+          </div>
+          <div class="head-actions">
+            <input type="date" id="cash-date" class="select">
+            <button class="btn btn-ghost" id="cash-refresh">Ver resumen</button>
+            <button class="btn btn-ghost" id="cash-clean-tickets" title="Elimina los PDF generados en tickets/clientes y tickets/cajas para el día seleccionado">Limpiar carpetas de tickets del día</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="cash-stats"></div>
+
+        <div class="cash-layout">
+          <div class="card">
+            <h2 class="card-title">Desglose por método de pago</h2>
+            <div id="cash-payments"></div>
+            <h2 class="card-title mt">Servicios más vendidos</h2>
+            <div id="cash-top-services"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Arqueo</h2>
+            <div id="cash-session-info" class="session-info"></div>
+            <form id="cash-form" class="form-grid">
+              <label>Fondo inicial (€)
+                <input type="number" id="cash-opening" min="0" step="0.01" value="0">
+              </label>
+              <div class="cash-counted-block">
+                <label for="cash-counted">Efectivo contado (€)
+                  <input type="number" id="cash-counted" min="0" step="0.01" value="0" required>
+                </label>
+                <button type="button" class="btn btn-ghost btn-sm" id="cash-fill-expected">Rellenar con esperado</button>
+              </div>
+              <label class="span-2">Notas del cierre
+                <textarea id="cash-notes" rows="2" placeholder="Incidencias, propinas, observaciones…"></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary span-2">Guardar cierre del día</button>
+            </form>
+            <div class="hint" id="cash-diff-hint"></div>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <h2 class="card-title">Cierres anteriores</h2>
+          <div class="table-wrap">
+            <table class="table" id="cash-sessions-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th><th class="num">Tickets</th><th class="num">Facturado</th>
+                  <th class="num">Base</th><th class="num">IVA</th><th class="num">Contado</th>
+                  <th class="num">Diferencia</th><th>Notas</th><th class="actions">Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="empty" id="cash-sessions-empty" hidden>Aún no hay cierres guardados.</div>
+        </div>
+      </section>
+
+      <!-- ===================== AJUSTES ===================== -->
+      <section class="view" id="view-settings">
+        <div class="view-head">
+          <div>
+            <h1>Ajustes</h1>
+            <p class="muted">Datos del salón que aparecen en los tickets</p>
+          </div>
+        </div>
+        <div class="card form-card">
+          <form id="settings-form" class="form-grid">
+            <label>Nombre del salón <input type="text" id="setting-salon_name" required></label>
+            <label>NIF / CIF <input type="text" id="setting-salon_nif"></label>
+            <label class="span-2">Dirección <input type="text" id="setting-salon_address"></label>
+            <label>Teléfono <input type="text" id="setting-salon_phone"></label>
+            <label>Email <input type="email" id="setting-salon_email"></label>
+            <label>Apertura <input type="time" id="setting-opening_time" value="09:30"></label>
+            <label>Cierre <input type="time" id="setting-closing_time" value="20:30"></label>
+            <label class="span-2">Mensaje al pie del ticket <input type="text" id="setting-ticket_footer"></label>
+            <button type="submit" class="btn btn-primary span-2">Guardar ajustes</button>
+          </form>
+          <p class="hint">El IVA por defecto del catálogo es el 21 %. Los precios del TPV ya lo incluyen.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="print-root" aria-hidden="true"></div>
+
+  <noscript>
+    <p style="padding:2rem;font-family:sans-serif">Esta aplicación necesita JavaScript para funcionar.</p>
+  </noscript>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

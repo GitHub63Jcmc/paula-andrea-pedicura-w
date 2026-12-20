@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+tickets/
+static/uploads/ideas/*
+!static/uploads/ideas/.gitkeep
+.DS_Store
