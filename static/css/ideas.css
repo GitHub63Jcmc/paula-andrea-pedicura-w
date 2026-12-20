@@ -184,7 +184,7 @@
   line-height: 1.15;
 }
 
-.idea-card-desc {
+/* .idea-card-desc {
   display: -webkit-box;
   overflow: hidden;
   color: var(--ink-soft);
@@ -192,6 +192,17 @@
   line-height: 1.5;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+} */
+
+.idea-card-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
 }
 
 .idea-card-meta {
