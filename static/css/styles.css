@@ -55,6 +55,30 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* ------------------------------------------------------------------- */
+/* CompensaciÃ³n base para el header fijo en vistas pÃºblicas */
+.public-header,
+header.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.public-main,
+main.public-content {
+  padding-top: 96px; /* Ajusta a la altura real del header + margen deseado */
+}
+
+/* Evita que anclas o secciones queden tapadas al hacer scroll */
+section[id],
+h1,
+h2 {
+  scroll-margin-top: 104px;
+}
+/* ------------------------------------------------------------------- */
+
 h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 600; letter-spacing: .2px; }
 h1 { font-size: 34px; line-height: 1.1; }
 h2 { font-size: 22px; }
@@ -898,7 +922,7 @@ label { font-size: 12px; font-weight: 600; color: var(--ink-soft); display: flex
   .sheet th, .sheet td { border-color: #999; }
 }
 
-/* Galería de ideas (gestión) */
+/* Galerï¿½a de ideas (gestiï¿½n) */
 .idea-thumb {
   width: 64px;
   height: 64px;

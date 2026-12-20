@@ -6,6 +6,15 @@
     var(--nude-50);
 }
 
+/* --------------------------------------------------------------------------- */
+.booking-hero,
+.booking-header,
+.booking-page h1:first-of-type {
+  margin-top: 0;
+  padding-top: 24px;
+}
+/* --------------------------------------------------------------------------- */
+
 .booking-header {
   position: fixed;
   top: 0;

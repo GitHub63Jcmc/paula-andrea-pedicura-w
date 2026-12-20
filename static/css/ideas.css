@@ -7,6 +7,20 @@
   padding-bottom: 48px;
 }
 
+/* ----------------------------------------------------------------------- */
+.ideas-hero,
+.ideas-header,
+.ideas-page h1:first-of-type {
+  margin-top: 0;
+  padding-top: 40px;
+}
+
+.ideas-filters {
+  margin-top: 16px;
+  margin-bottom: 40px;
+}
+/* ----------------------------------------------------------------------- */
+
 .ideas-hero {
   padding: 26px 4px 22px;
   text-align: center;
